@@ -6,9 +6,11 @@
     <title>SQLibrary</title>
     <link rel="stylesheet" href="style.css">
 
-    <!-- Librerie per il terminale-->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <!-- Librerie in locale (niente internet a scuola): highlight.js 11.9.0 e sql.js 1.17.0 -->
+    <link rel="stylesheet" href="lib/atom-one-dark.min.css">
+    <script src="lib/highlight.min.js"></script>
+    <!-- script normale: deve arrivare prima dei moduli che usano initSqlJs -->
+    <script src="lib/sql-wasm.js"></script>
 
     <!-- Componenti JS  -->
     <script type="module" src="js/terminale.js"></script>
@@ -28,14 +30,13 @@
                 <p class="bubble hint" id="hint"></p>
             </div>
         </section>
-        
-        
+
         <main class="frame">
             <div class="contenutoFrame" id="contenutoFrame">
-            <header class="top">
-                <h1>Assistente della Bibliotecaria</h1>
-                <div class="badge">Livello 1</div>
-                <div class="badge">Punteggio: 0</div>
+                <header class="top">
+                    <h1>Assistente della Bibliotecaria</h1>
+                    <div class="badge">Livello 1</div>
+                    <div class="badge">Punteggio: 0</div>
                     <div class="badge">Tentativi: 3</div>
                 </header>
 
@@ -50,9 +51,8 @@
                     </div>
                 </section>
 
-
                 <dialog id="infoBox" class="infoBox box">
-                    
+
                     <!-- Tabella -->
                     <div id="tabellaInfo">
                         <h2>Tabella completa</h2>
@@ -60,73 +60,67 @@
                             <table class="resTable"></table>
                         </div>
                     </div>
-                    <!--PLACEHOLDER: Manuale -->
                     <!-- Manuale -->
-<div id="manualeFrame" class="manualeFrame" hidden>
-    <h2>📖 Manuale SQL</h2>
-    <div class="manualeContenuto">
+                    <div id="manualeFrame" class="manualeFrame" hidden>
+                        <h2>📖 Manuale SQL</h2>
+                        <div class="manualeContenuto">
 
-        <details open>
-            <summary>SELECT: scegliere cosa vedere</summary>
-            <p>Serve per mostrare i dati di una tabella.</p>
-            <pre>SELECT * FROM autori;</pre>
-            <p>L'asterisco <b>*</b> significa "tutte le colonne". Per vedere solo alcune colonne, scrivile separate da virgola:</p>
-            <pre>SELECT nome, cognome FROM autori;</pre>
-        </details>
+                            <details open>
+                                <summary>SELECT: scegliere cosa vedere</summary>
+                                <p>Serve per mostrare i dati di una tabella.</p>
+                                <pre>SELECT * FROM autori;</pre>
+                                <p>L'asterisco <b>*</b> significa "tutte le colonne". Per vedere solo alcune colonne, scrivile separate da virgola:</p>
+                                <pre>SELECT nome, cognome FROM autori;</pre>
+                            </details>
 
-        <details>
-            <summary>WHERE: filtrare le righe</summary>
-            <p>Mostra solo le righe che rispettano una condizione.</p>
-            <pre>SELECT * FROM libri WHERE anno &gt; 2018;</pre>
-            <p>Puoi usare: <b>=</b> (uguale), <b>&lt;&gt;</b> (diverso), <b>&gt;</b>, <b>&lt;</b>, <b>&gt;=</b>, <b>&lt;=</b>.</p>
-            <p>Il testo va scritto tra apici:</p>
-            <pre>SELECT * FROM libri WHERE genere = 'fantascienza';</pre>
-        </details>
+                            <details>
+                                <summary>WHERE: filtrare le righe</summary>
+                                <p>Mostra solo le righe che rispettano una condizione.</p>
+                                <pre>SELECT * FROM libri WHERE anno &gt; 2018;</pre>
+                                <p>Puoi usare: <b>=</b> (uguale), <b>&lt;&gt;</b> (diverso), <b>&gt;</b>, <b>&lt;</b>, <b>&gt;=</b>, <b>&lt;=</b>.</p>
+                                <p>Il testo va scritto tra apici:</p>
+                                <pre>SELECT * FROM libri WHERE genere = 'fantascienza';</pre>
+                            </details>
 
-        <details>
-            <summary>ORDER BY: ordinare i risultati</summary>
-            <p>Ordina le righe. Di default l'ordine è crescente (<b>ASC</b>); con <b>DESC</b> diventa decrescente.</p>
-            <pre>SELECT * FROM libri ORDER BY titolo;
-SELECT * FROM libri ORDER BY anno DESC;</pre>
-        </details>
+                            <details>
+                                <summary>ORDER BY: ordinare i risultati</summary>
+                                <p>Ordina le righe. Di default l'ordine è crescente (<b>ASC</b>); con <b>DESC</b> diventa decrescente.</p>
+                                <pre>SELECT * FROM libri ORDER BY titolo; SELECT * FROM libri ORDER BY anno DESC;</pre>
+                            </details>
 
-        <details>
-            <summary>AND, OR, NOT: più condizioni insieme</summary>
-            <pre>SELECT * FROM libri WHERE genere = 'fantascienza' AND anno &gt; 2018;</pre>
-            <p><b>AND</b>: devono valere entrambe. <b>OR</b>: basta una. <b>NOT</b>: nega la condizione.</p>
-        </details>
+                            <details>
+                                <summary>AND, OR, NOT: più condizioni insieme</summary>
+                                <pre>SELECT * FROM libri WHERE genere = 'fantascienza' AND anno &gt; 2018;</pre>
+                                <p><b>AND</b>: devono valere entrambe. <b>OR</b>: basta una. <b>NOT</b>: nega la condizione.</p>
+                            </details>
 
-        <details>
-            <summary>COUNT: contare le righe</summary>
-            <pre>SELECT COUNT(*) FROM libri;</pre>
-        </details>
+                            <details>
+                                <summary>COUNT: contare le righe</summary>
+                                <pre>SELECT COUNT(*) FROM libri;</pre>
+                            </details>
 
-        <details>
-            <summary>GROUP BY: raggruppare</summary>
-            <pre>SELECT genere, COUNT(*) FROM libri GROUP BY genere;</pre>
-            <p>Conta quanti libri ci sono per ogni genere.</p>
-        </details>
+                            <details>
+                                <summary>GROUP BY: raggruppare</summary>
+                                <pre>SELECT genere, COUNT(*) FROM libri GROUP BY genere;</pre>
+                                <p>Conta quanti libri ci sono per ogni genere.</p>
+                            </details>
 
-        <details>
-            <summary>JOIN: unire due tabelle</summary>
-            <pre>SELECT libri.titolo, autori.cognome
-FROM libri
-JOIN autori ON libri.id_autore = autori.id;</pre>
-            <p>Collega le righe di due tabelle tramite una colonna in comune.</p>
-        </details>
+                            <details>
+                                <summary>JOIN: unire due tabelle</summary>
+                                <pre>SELECT libri.titolo, autori.cognome FROM libri JOIN autori ON libri.id_autore = autori.id;</pre>
+                                <p>Collega le righe di due tabelle tramite una colonna in comune.</p>
+                            </details>
 
-    </div>
-</div>
-                    
-                    
+                        </div>
+                    </div>
+
                     <!-- Schema-->
                     <div id="schemaFrame" class="schemaFrame" hidden>
                         <h2>🛢 Schema Database</h2>
-                        <img src="db/schema.svg" alt="Schema del database">
+                        <img src="db/schema.png" alt="Schema del database">
                     </div>
                     <form method="dialog"><button class="btn">Chiudi</button></form>
                 </dialog>
-                
 
                 <section class="box terminale">
                     <h2>&gt;_ Terminale SQL</h2>
@@ -145,11 +139,9 @@ JOIN autori ON libri.id_autore = autori.id;</pre>
 
                 <footer class="concetti">- Concetti del livello: SELECT • WHERE • ORDER BY -</footer>
             </div>
-            
-            
+
         </main>
-        
-        
+
         <section class="box cliente">
             <h2>Richiesta del Cliente</h2>
             <div class="dialog">

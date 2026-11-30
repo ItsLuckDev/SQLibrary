@@ -1,21 +1,28 @@
-/* === ESEGUI: manda la query al server e mostra il risultato === */
+import { eseguiQuery } from "./db.js";
+
+/* === ESEGUI: esegue la query sul database e mostra il risultato === */
 const input = document.getElementById("input");
 
-document.getElementById("esegui").addEventListener("click", async () => {
+function messaggio(tabella, testo) {
+  tabella.insertRow().insertCell().textContent = testo;
+}
+
+document.getElementById("esegui").addEventListener("click", () => {
   const tabella = document.querySelector("table");
   tabella.replaceChildren(); // svuota il risultato precedente
-  if (!input.value) return; // terminale vuoto: tabella vuota, niente richiesta al server
+  if (!input.value) return; // terminale vuoto: tabella vuota
 
-  const resp = await fetch("server.php", {
-    method: "POST",
-    body: JSON.stringify({ query: input.value.toLowerCase() })
-  });
+  let risultato;
+  try {
+    risultato = eseguiQuery(input.value); // .value: il testo scritto, non l'elemento <textarea>
+  } catch (e) {
+    messaggio(tabella, e.message); // query sbagliata: il giocatore deve vedere l'errore
+    return;
+  }
+  const { colonne, righe } = risultato;
 
-  const { colonne, righe, errore } = await resp.json();
-
-  // {errore: ...} oppure {ok: true}: non è una tabella
-  if (!righe) { tabella.insertRow().insertCell().textContent = errore ?? "Query eseguita"; return; }
-  if (righe.length === 0) { tabella.insertRow().insertCell().textContent = "Nessun risultato"; return; }
+  if (colonne.length === 0) return messaggio(tabella, "Query eseguita");  // INSERT/UPDATE/DELETE
+  if (righe.length === 0) return messaggio(tabella, "Nessun risultato");  // SELECT vuota
 
   // intestazione
   const intestazione = tabella.createTHead().insertRow();

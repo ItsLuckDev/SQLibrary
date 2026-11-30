@@ -1,22 +1,16 @@
--- === DATABASE === (rilanciabile: ricrea tutto da zero)
-DROP DATABASE IF EXISTS biblioteca;
-CREATE DATABASE biblioteca;
-USE biblioteca;
-
--- === UTENTE DEL GIOCO === (niente DROP/CREATE/ALTER: il giocatore non può distruggere le tabelle)
-CREATE USER IF NOT EXISTS 'user'@'localhost' IDENTIFIED BY 'pass';
-GRANT SELECT, INSERT, UPDATE, DELETE ON biblioteca.* TO 'user'@'localhost';
+-- Schema e dati del gioco (SQLite)
 
 -- === GENERAZIONE TABELLE === --
+-- COLLATE NOCASE: 'orwell' trova 'Orwell' (shortcut: solo lettere ASCII, 'è' != 'È')
 CREATE TABLE autori (
     id_autore INT PRIMARY KEY,
-    nome VARCHAR(50),
-    cognome VARCHAR(50)
+    nome VARCHAR(50) COLLATE NOCASE,
+    cognome VARCHAR(50) COLLATE NOCASE
 );
 
 CREATE TABLE libri (
     id_libro INT PRIMARY KEY,
-    titolo VARCHAR(100),
+    titolo VARCHAR(100) COLLATE NOCASE,
     anno INT,
     id_autore INT,
     FOREIGN KEY (id_autore) REFERENCES autori(id_autore)
@@ -24,7 +18,7 @@ CREATE TABLE libri (
 
 CREATE TABLE utenti (
     id_utente INT PRIMARY KEY,
-    nome VARCHAR(50)
+    nome VARCHAR(50) COLLATE NOCASE
 );
 
 CREATE TABLE prestiti (
