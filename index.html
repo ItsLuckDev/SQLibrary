@@ -7,9 +7,15 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Librerie per il terminale-->
-    <script src="script.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Componenti JS  -->
+    <script type="module" src="js/terminale.js"></script>
+    <script type="module" src="js/suggerimento.js"></script>
+    <script type="module" src="js/cliente.js"></script>
+    <script type="module" src="js/esegui.js"></script>
+    <script type="module" src="js/infoBox.js"></script>
 </head>
 <body>
     <div class="scena">
@@ -17,7 +23,7 @@
         <section class="box suggerimento">
             <h2>Suggerimento della Bibliotecaria</h2>
             <div class="dialog">
-                <img class="avatar" src="img/granny.png" alt="Bibliotecaria">
+                <img class="avatar" src="img/grannyCC/granny.png" alt="Bibliotecaria">
                 <button type="button" class="bubble btn green" id="hintBtn">Suggerimento?</button>
                 <p class="bubble hint" id="hint"></p>
             </div>
