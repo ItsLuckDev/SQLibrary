@@ -1,0 +1,8 @@
+/* === FREEMODE: solo terminale, niente elementi del gioco === */
+.freemode .cliente,
+.freemode .suggerimento,
+.freemode .badge,
+.freemode #verifica,
+.freemode .concetti { display: none; }
+
+.freemode .scena { grid-template-columns: minmax(0, 1fr); } /* senza le colonne laterali il frame resterebbe largo 220px */

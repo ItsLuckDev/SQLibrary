@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SQLibrary</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/dialoghi.css">
+    <link rel="stylesheet" href="css/terminale.css">
+    <link rel="stylesheet" href="css/tabella.css">
+    <link rel="stylesheet" href="css/infoBox.css">
+    <link rel="stylesheet" href="css/pulsanti.css">
+    <link rel="stylesheet" href="css/mod.css">
 
     <!-- Librerie in locale (niente internet a scuola): highlight.js 11.9.0 e sql.js 1.17.0 -->
     <link rel="stylesheet" href="lib/atom-one-dark.min.css">
@@ -13,11 +20,13 @@
     <script src="lib/sql-wasm.js"></script>
 
     <!-- Componenti JS  -->
+    <script type="module" src="js/mod.js"></script>
     <script type="module" src="js/terminale.js"></script>
     <script type="module" src="js/suggerimento.js"></script>
     <script type="module" src="js/cliente.js"></script>
     <script type="module" src="js/esegui.js"></script>
     <script type="module" src="js/infoBox.js"></script>
+    <script type="module" src="js/tornaHome.js"></script>
 </head>
 <body>
     <div class="scena">
@@ -34,6 +43,7 @@
         <main class="frame">
             <div class="contenutoFrame" id="contenutoFrame">
                 <header class="top">
+                    <button type="button" class="homeBtn" id="homeBtn">&#8962; Home</button>
                     <h1>Assistente della Bibliotecaria</h1>
                     <div class="badge">Livello 1</div>
                     <div class="badge">Punteggio: 0</div>

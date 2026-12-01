@@ -1,0 +1,35 @@
+/* === HOME === */
+.intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: min(80vw, 480px); /* senza larghezza il frame si stringe attorno al testo */
+    padding: 16px 0;
+    text-align: center;
+}
+
+.intro h1 {
+    font-size: 56px;
+    letter-spacing: 2px;
+    color: var(--oro);
+    text-shadow: 0 3px 0 var(--bordeaux), 0 0 18px rgba(232, 176, 79, 0.4);
+}
+
+.intro p {
+    margin: 0;
+    padding-top: 16px;
+    border-top: 2px solid var(--oro);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* pulsanti uno sotto l'altro, stessa larghezza (sostituisce il <br>) */
+.scelte {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+}

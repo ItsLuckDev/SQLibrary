@@ -1,0 +1,21 @@
+/* === PALETTE === */
+:root {
+    --bordeaux: #3a1222;
+    --bordeaux-chiaro: #5a1f33;
+    --oro: #e8b04f;
+    --crema: #fbeed6;
+    --testo: #f6e3c0;
+    --verde: linear-gradient(#6f9e33, #3d5e1c);
+}
+
+/* === PAGINA === */
+body {
+    background: #2a0e18 url("../img/Library.png") center / cover no-repeat;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    color: var(--testo);
+}
