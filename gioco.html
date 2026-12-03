@@ -27,6 +27,7 @@
     <script type="module" src="js/esegui.js"></script>
     <script type="module" src="js/infoBox.js"></script>
     <script type="module" src="js/tornaHome.js"></script>
+    <script type="module" src="js/gioco.js"></script>
 </head>
 <body>
     <div class="scena">
@@ -45,9 +46,9 @@
                 <header class="top">
                     <button type="button" class="homeBtn" id="homeBtn">&#8962; Home</button>
                     <h1>Assistente della Bibliotecaria</h1>
-                    <div class="badge">Livello 1</div>
-                    <div class="badge">Punteggio: 0</div>
-                    <div class="badge">Tentativi: 3</div>
+                    <<div class="badge" id="badgeLivello">Livello 1</div>
+                    <div class="badge" id="badgePunteggio">Punteggio: 0</div>
+                    <div class="badge" id="badgeTentativi">Tentativi: 3</div>
                 </header>
 
                 <section class="box risultato">
@@ -147,7 +148,7 @@
                     <button type="button" class="btn" id="schemaBtn">🛢 Schema DB</button>
                 </nav>
 
-                <footer class="concetti">- Concetti del livello: SELECT • WHERE • ORDER BY -</footer>
+               <footer class="concetti" id="concetti">- Concetti del livello: SELECT • WHERE • ORDER BY -</footer>
             </div>
 
         </main>
@@ -156,7 +157,7 @@
             <h2>Richiesta del Cliente</h2>
             <div class="dialog">
                 <img class="avatar" id="customer" alt="Cliente">
-                <p class="bubble">Cerco i libri di fantascienza pubblicati dopo il 2018, ordinati per titolo.</p>
+                <p class="bubble" id="richiesta">Cerco i libri di fantascienza pubblicati dopo il 2018, ordinati per titolo.</p>
             </div>
         </section>
 
