@@ -23,15 +23,33 @@ function avviaGioco() {
   function caricaLivello() {
     const livello = livelli[indice];
 
+    tentativi = 3;                                           // NUOVO
+    input.value = "";                                        // NUOVO
+    document.getElementById("highlight").innerHTML = "";     // NUOVO
+
     richiesta.textContent = livello.richiesta;
     concetti.textContent = "- Concetti del livello: " + livello.concetti.join(" • ") + " -";
     hint.textContent = livello.suggerimento;  // testo pronto, ma ancora nascosto
     hint.style.display = "";                  // nasconde di nuovo il balloon
     hintBtn.style.display = "";               // rimette il bottone "Suggerimento?"
 
+    aggiornaBadge();
+  }
+
+  function aggiornaBadge() {
     badgeLivello.textContent = "Livello " + (indice + 1);
     badgePunteggio.textContent = "Punteggio: " + punteggio;
     badgeTentativi.textContent = "Tentativi: " + tentativi;
+  }
+
+  function livelloSuccessivo() {
+    indice++;
+    if (indice < livelli.length) {
+      caricaLivello();
+    } else {
+      alert("Hai finito tutti i livelli! Punteggio finale: " + punteggio);
+      window.location.href = "home.html";
+    }
   }
 
   // Dice se due risultati sono uguali (stesse colonne, stesse righe)
@@ -72,9 +90,19 @@ function avviaGioco() {
     const contaOrdine = /ORDER\s+BY/i.test(livello.soluzione);
 
     if (uguali(risSoluzione, risGiocatore, contaOrdine)) {
-      alert("Esatto!");
+      const punti = tentativi * 10;   // 3 tentativi rimasti = 30 punti
+      punteggio += punti;
+      alert("Esatto! +" + punti + " punti");
+      livelloSuccessivo();                                   // NUOVO
     } else {
-      alert("Sbagliato, riprova.");
+      tentativi--;
+      aggiornaBadge();
+      if (tentativi > 0) {
+        alert("Sbagliato, ti restano " + tentativi + " tentativi.");
+      } else {
+        alert("Tentativi finiti! La soluzione era:\n\n" + livello.soluzione);
+        livelloSuccessivo();                                 // NUOVO
+      }
     }
   });
 
