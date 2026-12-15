@@ -82,6 +82,10 @@
                                 <pre>SELECT * FROM autori;</pre>
                                 <p>L'asterisco <b>*</b> significa "tutte le colonne". Per vedere solo alcune colonne, scrivile separate da virgola:</p>
                                 <pre>SELECT nome, cognome FROM autori;</pre>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di selezione</pre>
+                                <img  class="manualeImage" src="img/sqlManual/select.png" />
+                                <pre>NOTA BENE: i due parametri, colonne e insieme, sono OBBLIGATORI e NECESSARI. Scrivere operazioni di query come "SELECT * vi porterà solo davanti ad un inevitabile errore."  </pre>
                             </details>
 
                             <details>
@@ -91,36 +95,67 @@
                                 <p>Puoi usare: <b>=</b> (uguale), <b>&lt;&gt;</b> (diverso), <b>&gt;</b>, <b>&lt;</b>, <b>&gt;=</b>, <b>&lt;=</b>.</p>
                                 <p>Il testo va scritto tra apici:</p>
                                 <pre>SELECT * FROM libri WHERE genere = 'fantascienza';</pre>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di filtrazione</pre>
+                                <img  class="manualeImage" src="img/sqlManual/where7.png" />
+                                <pre>NOTA BENE: Ho deciso prima di mostrare a voi PRIMA la tabella senza nessun processo di filtrazione, per poi mostrarvi effettivamente il risultato della seconda query con la clausola WHERE. Quali differenze notate tra i due risultati?"  </pre>
                             </details>
 
                             <details>
                                 <summary>ORDER BY: ordinare i risultati</summary>
                                 <p>Ordina le righe. Di default l'ordine è crescente (<b>ASC</b>); con <b>DESC</b> diventa decrescente.</p>
                                 <pre>SELECT * FROM libri ORDER BY titolo; SELECT * FROM libri ORDER BY anno DESC;</pre>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di filtrazione</pre>
+                                <img  class="manualeImage" src="img/sqlManual/order.png" />
+
                             </details>
 
                             <details>
                                 <summary>AND, OR, NOT: più condizioni insieme</summary>
                                 <pre>SELECT * FROM libri WHERE genere = 'fantascienza' AND anno &gt; 2018;</pre>
                                 <p><b>AND</b>: devono valere entrambe. <b>OR</b>: basta una. <b>NOT</b>: nega la condizione.</p>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Un POTENTISSIMO diagramma contenente una spiegazione delle porte logiche: La parte colorata indica ciò che viene scelto.</pre>
+                                <img  class="manualeImage" src="img/sqlManual/gates.jpg" />
+                                <pre>NOTA BENE: Tali condizioni possono essere usate e combinate per costruire query complicatissime. Tuttavia, consigliamo di tener traccia di ciò che si vuole ottenere con dei diagrammi. Se i poteri forti non vi hanno tolto l'abilità di disegnare su un taccuino, potete utilizzare dei diagrammi di VENN, applicando su di essi le porte logiche."  </pre>
+
                             </details>
 
                             <details>
                                 <summary>COUNT: contare le righe</summary>
                                 <pre>SELECT COUNT(*) FROM libri;</pre>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Uno strumento donato dagli Dei per mostrare NON il risultato della query ma il numero di righe presenti in esso.</pre>
+                                <img  class="manualeImage" src="img/sqlManual/count.png" />
+                                <pre>NOTA BENE: Possiamo anche decidere di NON contare i risultati uguali tramite COUNT DISTINCT. Guarda qui:"  </pre>
+                                <img  class="manualeImage" src="img/sqlManual/countdis.png" />
                             </details>
 
                             <details>
                                 <summary>GROUP BY: raggruppare</summary>
                                 <pre>SELECT genere, COUNT(*) FROM libri GROUP BY genere;</pre>
                                 <p>Conta quanti libri ci sono per ogni genere.</p>
+                                <!-- BZ: sql manual improvement -->
+                                <pre>Questa proprietà può exsere riassunta come "Se ho n righe che ritornano un dato risultato, posso mostrare il numero di volte in cui compare tale risultato invece degli n risultati distinti?"</pre>
+                                <img  class="manualeImage" src="img/sqlManual/groupafter.png" />
+                                <p>Tale risultato deriva dal risultato qui presente.</p>
+                                <img  class="manualeImage" src="img/sqlManual/groupbe4.png" />
                             </details>
 
                             <details>
                                 <summary>JOIN: unire due tabelle</summary>
                                 <pre>SELECT libri.titolo, autori.cognome FROM libri JOIN autori ON libri.id_autore = autori.id;</pre>
                                 <p>Collega le righe di due tabelle tramite una colonna in comune.</p>
-                            </details>
+                                 <!-- BZ: sql manual improvement -->
+                                <pre>Quanta ingenuità a voler scoprire le join in così poco tempo. Meno male che ci sono io. Per capire le join bisogna prima comprenderne i diversi tipi presenti."</pre>
+                                <img class="manualeImage" src="img/sqlManual/jointypes.png" />
+                                <p>Esistono 4 diversi tipi di join che possono essere utilizzati nei programmi SQL.</p>
+                                 <p>INNER JOIN si usa per visualizzare i record corrispondenti di entrambe le tabelle. Ricorda gli AND. </p>
+                                 <p>la LEFT JOIN restituisce tutto ciò che è presente nella tabella di sinistra e le righe corrispondenti nella tabella di destra. è presente un corrispondente destro, il RIGHT JOIN</p>
+                                 <p>FULL JOIN accoppierà tutte le colonne corrispondenti e visualizzerà anche tutte le colonne non corrispondenti di entrambe le tabelle.   </p>
+
+                                </details>
 
                         </div>
                     </div>
