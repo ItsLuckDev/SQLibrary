@@ -1,6 +1,7 @@
 import { freemode } from "./mod.js";
 import { livelli } from "./livelli.js";
-import { eseguiQuery, resetDb } from "./db.js";
+import { eseguiQueryGioco } from "./db.js";
+import { cambiaCliente } from "./cliente.js";
 
 // In modalità "Esercitati" non ci sono livelli, quindi non facciamo niente
 if (!freemode) avviaGioco();
@@ -23,9 +24,10 @@ function avviaGioco() {
   function caricaLivello() {
     const livello = livelli[indice];
 
-    tentativi = 3;                                           // NUOVO
-    input.value = "";                                        // NUOVO
-    document.getElementById("highlight").innerHTML = "";     // NUOVO
+    tentativi = 3;                                           
+    input.value = "";                                        
+    document.getElementById("highlight").innerHTML = "";   
+    document.querySelector("#outputTable table").replaceChildren();
 
     richiesta.textContent = livello.richiesta;
     concetti.textContent = "- Concetti del livello: " + livello.concetti.join(" • ") + " -";
@@ -33,6 +35,7 @@ function avviaGioco() {
     hint.style.display = "";                  // nasconde di nuovo il balloon
     hintBtn.style.display = "";               // rimette il bottone "Suggerimento?"
 
+    cambiaCliente();
     aggiornaBadge();
   }
 
@@ -76,12 +79,11 @@ function avviaGioco() {
       return;
     }
 
-    resetDb(); // database di nuovo come all'inizio
 
     let risSoluzione, risGiocatore;
     try {
-      risSoluzione = eseguiQuery(livello.soluzione);
-      risGiocatore = eseguiQuery(input.value);
+      risSoluzione = eseguiQueryGioco(livello.soluzione);
+      risGiocatore = eseguiQueryGioco(input.value);
     } catch (errore) {
       alert("La query ha un errore: " + errore.message);
       return;

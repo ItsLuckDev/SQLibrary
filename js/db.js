@@ -1,13 +1,23 @@
 /* === DATABASE: SQLite in memoria tramite sql.js === */
 const SQL = await initSqlJs({ locateFile: file => `lib/${file}` }); // init del db
-const schema = await (await fetch("db/biblioteca.sql")).text(); // carica lo schema
+const risposta = await fetch("db/biblioteca.sql");
+
+if (!risposta.ok) {
+    throw new Error("Impossibile caricare il database della biblioteca");
+}
+
+const schema = await risposta.text(); // carica lo schema
 let db;
 
 // Crea un database nuovo (quindi pulito: tra un livello e l'altro pialliamo tutto, altrimenti chissà che danni può fare il giocatore)
 export function resetDb() {
-  db = new SQL.Database();             
-  db.run("PRAGMA foreign_keys = ON");  // in SQLite le chiavi esterne sono spente di default, non ha molto senso ma vabbè...
-  db.exec(schema);
+    if (db) {
+        db.close();
+    }
+
+    db = new SQL.Database();
+    db.run("PRAGMA foreign_keys = ON");
+    db.exec(schema);
 }
 resetDb();
 
@@ -24,4 +34,27 @@ export function eseguiQuery(query) {
   finally {
     stmt.free(); // finally = free del C altrimenti la roba rimane allocata anche se non serve
   }
+}
+// In modalità Gioca il database è di sola lettura
+export function eseguiQueryGioco(query) {
+    // Ignora gli eventuali commenti iniziali
+    const comando = query.replace(
+        /^(?:\s+|--[^\n]*(?:\n|$)|\/\*[\s\S]*?\*\/)*/,
+        ""
+    );
+
+    if (!/^(SELECT|WITH)\b/i.test(comando)) {
+        throw new Error(
+            "In modalità Gioca sono consentite solo query di lettura."
+        );
+    }
+
+    resetDb();
+    db.run("PRAGMA query_only = ON");
+
+    try {
+        return eseguiQuery(query);
+    } finally {
+        db.run("PRAGMA query_only = OFF");
+    }
 }
