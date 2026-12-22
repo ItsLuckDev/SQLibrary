@@ -1,6 +1,8 @@
 import { freemode } from "./mod.js";
 import { livelli } from "./livelli.js";
-import { eseguiQuery, resetDb } from "./db.js";
+import { resetDb } from "./db.js";
+import { verificaQuery } from "./verifica.js";
+import { spiegaErrore } from "./errori.js";
 
 // In modalità "Esercitati" non ci sono livelli, quindi non facciamo niente
 if (!freemode) avviaGioco();
@@ -23,9 +25,10 @@ function avviaGioco() {
   function caricaLivello() {
     const livello = livelli[indice];
 
-    tentativi = 3;                                           // NUOVO
-    input.value = "";                                        // NUOVO
-    document.getElementById("highlight").innerHTML = "";     // NUOVO
+    tentativi = 3;
+    resetDb(true);    // livello nuovo = database del terminale pulito, in sola lettura
+    input.value = "";
+    document.getElementById("highlight").innerHTML = "";
 
     richiesta.textContent = livello.richiesta;
     concetti.textContent = "- Concetti del livello: " + livello.concetti.join(" • ") + " -";
@@ -52,22 +55,6 @@ function avviaGioco() {
     }
   }
 
-  // Dice se due risultati sono uguali (stesse colonne, stesse righe)
-  function uguali(a, b, contaOrdine) {
-    if (a.colonne.length !== b.colonne.length) return false;
-    if (a.righe.length !== b.righe.length) return false;
-
-    const righeA = a.righe.map(r => JSON.stringify(r));
-    const righeB = b.righe.map(r => JSON.stringify(r));
-
-    // se la soluzione non ha ORDER BY, l'ordine delle righe non conta
-    if (!contaOrdine) {
-      righeA.sort();
-      righeB.sort();
-    }
-    return righeA.every((r, i) => r === righeB[i]);
-  }
-
   verifica.addEventListener("click", () => {
     const livello = livelli[indice];
 
@@ -76,32 +63,27 @@ function avviaGioco() {
       return;
     }
 
-    resetDb(); // database di nuovo come all'inizio
-
-    let risSoluzione, risGiocatore;
+    let esito;
     try {
-      risSoluzione = eseguiQuery(livello.soluzione);
-      risGiocatore = eseguiQuery(input.value);
+      esito = verificaQuery(livello, input.value); // confronta i risultati su più versioni dei dati
     } catch (errore) {
-      alert("La query ha un errore: " + errore.message);
+      alert("La query ha un errore. " + spiegaErrore(errore)); // errore di scrittura: nessun tentativo perso
       return;
     }
 
-    const contaOrdine = /ORDER\s+BY/i.test(livello.soluzione);
-
-    if (uguali(risSoluzione, risGiocatore, contaOrdine)) {
+    if (esito.corretta) {
       const punti = tentativi * 10;   // 3 tentativi rimasti = 30 punti
       punteggio += punti;
       alert("Esatto! +" + punti + " punti");
-      livelloSuccessivo();                                   // NUOVO
+      livelloSuccessivo();
     } else {
       tentativi--;
       aggiornaBadge();
       if (tentativi > 0) {
-        alert("Sbagliato, ti restano " + tentativi + " tentativi.");
+        alert("Sbagliato: " + esito.motivo + "\n" + (tentativi === 1 ? "Ti resta 1 tentativo." : "Ti restano " + tentativi + " tentativi."));
       } else {
         alert("Tentativi finiti! La soluzione era:\n\n" + livello.soluzione);
-        livelloSuccessivo();                                 // NUOVO
+        livelloSuccessivo();
       }
     }
   });

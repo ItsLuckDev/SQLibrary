@@ -26,6 +26,7 @@
     <script type="module" src="js/cliente.js"></script>
     <script type="module" src="js/esegui.js"></script>
     <script type="module" src="js/infoBox.js"></script>
+    <script type="module" src="js/manuale.js"></script>
     <script type="module" src="js/tornaHome.js"></script>
     <script type="module" src="js/gioco.js"></script>
 </head>
@@ -46,7 +47,7 @@
                 <header class="top">
                     <button type="button" class="homeBtn" id="homeBtn">&#8962; Home</button>
                     <h1>Assistente della Bibliotecaria</h1>
-                    <<div class="badge" id="badgeLivello">Livello 1</div>
+                    <div class="badge" id="badgeLivello">Livello 1</div>
                     <div class="badge" id="badgePunteggio">Punteggio: 0</div>
                     <div class="badge" id="badgeTentativi">Tentativi: 3</div>
                 </header>
@@ -75,95 +76,393 @@
                     <div id="manualeFrame" class="manualeFrame" hidden>
                         <h2>📖 Manuale SQL</h2>
                         <div class="manualeContenuto">
+                        <p class="intro">Ogni scheda mostra un comando su poche righe del database della biblioteca: la <b>tabella di partenza</b>, la query e la <b>tabella risultante</b>.</p>
+                        <ul class="legenda">
+                          <li><span class="campione sel"></span> colonna usata dalla query</li>
+                          <li><span class="campione tenuta"></span> riga che resta</li>
+                          <li><span class="campione scartata">abc</span> riga scartata</li>
+                          <li><span class="chip c2">valore</span> stesso colore = stesso gruppo o stessa chiave</li>
+                        </ul>
 
-                            <details open>
-                                <summary>SELECT: scegliere cosa vedere</summary>
-                                <p>Serve per mostrare i dati di una tabella.</p>
-                                <pre>SELECT * FROM autori;</pre>
-                                <p>L'asterisco <b>*</b> significa "tutte le colonne". Per vedere solo alcune colonne, scrivile separate da virgola:</p>
-                                <pre>SELECT nome, cognome FROM autori;</pre>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di selezione</pre>
-                                <img  class="manualeImage" src="img/sqlManual/select.png" />
-                                <pre>NOTA BENE: i due parametri, colonne e insieme, sono OBBLIGATORI e NECESSARI. Scrivere operazioni di query come "SELECT * vi porterà solo davanti ad un inevitabile errore."  </pre>
-                            </details>
-
-                            <details>
-                                <summary>WHERE: filtrare le righe</summary>
-                                <p>Mostra solo le righe che rispettano una condizione.</p>
-                                <pre>SELECT * FROM libri WHERE anno &gt; 2018;</pre>
-                                <p>Puoi usare: <b>=</b> (uguale), <b>&lt;&gt;</b> (diverso), <b>&gt;</b>, <b>&lt;</b>, <b>&gt;=</b>, <b>&lt;=</b>.</p>
-                                <p>Il testo va scritto tra apici:</p>
-                                <pre>SELECT * FROM libri WHERE genere = 'fantascienza';</pre>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di filtrazione</pre>
-                                <img  class="manualeImage" src="img/sqlManual/where7.png" />
-                                <pre>NOTA BENE: Ho deciso prima di mostrare a voi PRIMA la tabella senza nessun processo di filtrazione, per poi mostrarvi effettivamente il risultato della seconda query con la clausola WHERE. Quali differenze notate tra i due risultati?"  </pre>
-                            </details>
-
-                            <details>
-                                <summary>ORDER BY: ordinare i risultati</summary>
-                                <p>Ordina le righe. Di default l'ordine è crescente (<b>ASC</b>); con <b>DESC</b> diventa decrescente.</p>
-                                <pre>SELECT * FROM libri ORDER BY titolo; SELECT * FROM libri ORDER BY anno DESC;</pre>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Come puoi vedere, l'immagine mostra come funziona il processo di filtrazione</pre>
-                                <img  class="manualeImage" src="img/sqlManual/order.png" />
-
-                            </details>
-
-                            <details>
-                                <summary>AND, OR, NOT: più condizioni insieme</summary>
-                                <pre>SELECT * FROM libri WHERE genere = 'fantascienza' AND anno &gt; 2018;</pre>
-                                <p><b>AND</b>: devono valere entrambe. <b>OR</b>: basta una. <b>NOT</b>: nega la condizione.</p>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Un POTENTISSIMO diagramma contenente una spiegazione delle porte logiche: La parte colorata indica ciò che viene scelto.</pre>
-                                <img  class="manualeImage" src="img/sqlManual/gates.jpg" />
-                                <pre>NOTA BENE: Tali condizioni possono essere usate e combinate per costruire query complicatissime. Tuttavia, consigliamo di tener traccia di ciò che si vuole ottenere con dei diagrammi. Se i poteri forti non vi hanno tolto l'abilità di disegnare su un taccuino, potete utilizzare dei diagrammi di VENN, applicando su di essi le porte logiche."  </pre>
-
-                            </details>
-
-                            <details>
-                                <summary>COUNT: contare le righe</summary>
-                                <pre>SELECT COUNT(*) FROM libri;</pre>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Uno strumento donato dagli Dei per mostrare NON il risultato della query ma il numero di righe presenti in esso.</pre>
-                                <img  class="manualeImage" src="img/sqlManual/count.png" />
-                                <pre>NOTA BENE: Possiamo anche decidere di NON contare i risultati uguali tramite COUNT DISTINCT. Guarda qui:"  </pre>
-                                <img  class="manualeImage" src="img/sqlManual/countdis.png" />
-                            </details>
-
-                            <details>
-                                <summary>GROUP BY: raggruppare</summary>
-                                <pre>SELECT genere, COUNT(*) FROM libri GROUP BY genere;</pre>
-                                <p>Conta quanti libri ci sono per ogni genere.</p>
-                                <!-- BZ: sql manual improvement -->
-                                <pre>Questa proprietà può exsere riassunta come "Se ho n righe che ritornano un dato risultato, posso mostrare il numero di volte in cui compare tale risultato invece degli n risultati distinti?"</pre>
-                                <img  class="manualeImage" src="img/sqlManual/groupafter.png" />
-                                <p>Tale risultato deriva dal risultato qui presente.</p>
-                                <img  class="manualeImage" src="img/sqlManual/groupbe4.png" />
-                            </details>
-
-                            <details>
-                                <summary>JOIN: unire due tabelle</summary>
-                                <pre>SELECT libri.titolo, autori.cognome FROM libri JOIN autori ON libri.id_autore = autori.id;</pre>
-                                <p>Collega le righe di due tabelle tramite una colonna in comune.</p>
-                                 <!-- BZ: sql manual improvement -->
-                                <pre>Quanta ingenuità a voler scoprire le join in così poco tempo. Meno male che ci sono io. Per capire le join bisogna prima comprenderne i diversi tipi presenti."</pre>
-                                <img class="manualeImage" src="img/sqlManual/jointypes.png" />
-                                <p>Esistono 4 diversi tipi di join che possono essere utilizzati nei programmi SQL.</p>
-                                 <p>INNER JOIN si usa per visualizzare i record corrispondenti di entrambe le tabelle. Ricorda gli AND. </p>
-                                 <p>la LEFT JOIN restituisce tutto ciò che è presente nella tabella di sinistra e le righe corrispondenti nella tabella di destra. è presente un corrispondente destro, il RIGHT JOIN</p>
-                                 <p>FULL JOIN accoppierà tutte le colonne corrispondenti e visualizzerà anche tutte le colonne non corrispondenti di entrambe le tabelle.   </p>
-
-                                </details>
-
+                        <details open>
+                        <summary><span class="comando">SELECT … FROM</span> scegliere le colonne</summary>
+                        <p>Ogni query che legge dati inizia con <code>SELECT</code>. Dopo SELECT scrivi <b>quali colonne</b> vuoi vedere, dopo <code>FROM</code> <b>da quale tabella</b> prenderle. Il risultato è una tabella nuova: quella di partenza non cambia.</p>
+                        <pre><code class="language-sql">SELECT titolo, anno
+FROM libri;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>id</th><th class="sel">titolo</th><th class="sel">anno</th><th>genere</th></tr>
+                            <tr><td>1</td><td class="sel">1984</td><td class="sel">1949</td><td>distopia</td></tr>
+                            <tr><td>3</td><td class="sel">Il barone rampante</td><td class="sel">1957</td><td>romanzo</td></tr>
+                            <tr><td>6</td><td class="sel">Il Signore degli Anelli</td><td class="sel">1954</td><td>fantasy</td></tr>
+                            <tr><td>9</td><td class="sel">Fondazione</td><td class="sel">1951</td><td>fantascienza</td></tr>
+                            <tr><td>11</td><td class="sel">Klara e il Sole</td><td class="sel">2021</td><td>fantascienza</td></tr>
+                            <tr><td>12</td><td class="sel">Project Hail Mary</td><td class="sel">2021</td><td>fantascienza</td></tr>
+                            <tr><td>14</td><td class="sel">Il colibrì</td><td class="sel">2019</td><td>romanzo</td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>SELECT titolo, anno</code></div>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>anno</th></tr>
+                            <tr><td>1984</td><td>1949</td></tr>
+                            <tr><td>Il barone rampante</td><td>1957</td></tr>
+                            <tr><td>Il Signore degli Anelli</td><td>1954</td></tr>
+                            <tr><td>Fondazione</td><td>1951</td></tr>
+                            <tr><td>Klara e il Sole</td><td>2021</td></tr>
+                            <tr><td>Project Hail Mary</td><td>2021</td></tr>
+                            <tr><td>Il colibrì</td><td>2019</td></tr>
+                          </table>
+                        </figure>
                         </div>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>L'asterisco significa «tutte le colonne»: <code>SELECT * FROM libri;</code></li>
+                            <li>Le colonne del risultato compaiono nell'ordine in cui le scrivi.</li>
+                            <li>Con <code>AS</code> dai un nome nuovo a una colonna del risultato: <code>SELECT titolo AS libro FROM libri;</code></li>
+                            <li>SELECT e FROM servono entrambi: <span class="confronto"><code class="no">✗ SELECT *;</code> SQL non sa da quale tabella leggere.<code class="si">✓ SELECT * FROM libri;</code></span></li>
+                            <li>Le colonne si separano con una virgola, ma dopo l'ultima no: <span class="confronto"><code class="no">✗ SELECT titolo, anno, FROM libri;</code> errore di sintassi vicino a FROM.<code class="si">✓ SELECT titolo, anno FROM libri;</code></span></li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">WHERE</span> filtrare le righe</summary>
+                        <p><code>WHERE</code> tiene solo le righe per cui la condizione è <b>vera</b> e scarta le altre. WHERE lavora sulle righe, SELECT sulle colonne: per questo nella condizione puoi usare anche una colonna che non mostri.</p>
+                        <pre><code class="language-sql">SELECT titolo, anno
+FROM libri
+WHERE anno &gt; 2018;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>anno</th><th>genere</th></tr>
+                            <tr class="scartata"><td>1984</td><td>1949</td><td>distopia</td></tr>
+                            <tr class="scartata"><td>Il barone rampante</td><td>1957</td><td>romanzo</td></tr>
+                            <tr class="scartata"><td>Il Signore degli Anelli</td><td>1954</td><td>fantasy</td></tr>
+                            <tr class="scartata"><td>Fondazione</td><td>1951</td><td>fantascienza</td></tr>
+                            <tr class="tenuta"><td>Klara e il Sole</td><td>2021</td><td>fantascienza</td></tr>
+                            <tr class="tenuta"><td>Project Hail Mary</td><td>2021</td><td>fantascienza</td></tr>
+                            <tr class="tenuta"><td>Il colibrì</td><td>2019</td><td>romanzo</td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>WHERE anno &gt; 2018</code></div>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>anno</th></tr>
+                            <tr><td>Klara e il Sole</td><td>2021</td></tr>
+                            <tr><td>Project Hail Mary</td><td>2021</td></tr>
+                            <tr><td>Il colibrì</td><td>2019</td></tr>
+                          </table>
+                        </figure>
+                        </div>
+                        <p class="operatori">Operatori di confronto: <span><code>=</code> uguale</span> <span><code>&lt;&gt;</code> diverso</span> <span><code>&gt;</code> maggiore</span> <span><code>&lt;</code> minore</span> <span><code>&gt;=</code> maggiore o uguale</span> <span><code>&lt;=</code> minore o uguale</span></p>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>Il testo va tra apici singoli; senza apici SQL lo prende per il nome di una colonna: <span class="confronto"><code class="no">✗ WHERE genere = fantascienza</code> «la colonna fantascienza non esiste».<code class="si">✓ WHERE genere = &#x27;fantascienza&#x27;</code></span></li>
+                            <li>Un valore mancante (NULL) non è uguale a niente, nemmeno a NULL: <code>WHERE id_serie = NULL</code> non trova mai righe. Si scrive <code>WHERE id_serie IS NULL</code> oppure <code>IS NOT NULL</code>.</li>
+                            <li>WHERE va subito dopo FROM.</li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">ORDER BY</span> ordinare i risultati</summary>
+                        <p>Senza ORDER BY l'ordine delle righe <b>non è garantito</b>. <code>ORDER BY</code> le ordina in base a una o più colonne: <code>ASC</code> crescente (è il default, si può omettere), <code>DESC</code> decrescente. I numeri si ordinano per valore, i testi in ordine alfabetico.</p>
+                        <pre><code class="language-sql">SELECT titolo, anno
+FROM libri
+ORDER BY anno DESC, titolo;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>titolo</th><th class="sel">anno</th></tr>
+                            <tr><td>1984</td><td class="sel">1949</td></tr>
+                            <tr><td>Il barone rampante</td><td class="sel">1957</td></tr>
+                            <tr><td>Il Signore degli Anelli</td><td class="sel">1954</td></tr>
+                            <tr><td>Fondazione</td><td class="sel">1951</td></tr>
+                            <tr><td>Klara e il Sole</td><td class="sel">2021</td></tr>
+                            <tr><td>Project Hail Mary</td><td class="sel">2021</td></tr>
+                            <tr><td>Il colibrì</td><td class="sel">2019</td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>ORDER BY anno DESC, titolo</code></div>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>titolo</th><th class="sel">anno</th></tr>
+                            <tr class="pari"><td>Klara e il Sole</td><td class="sel">2021</td></tr>
+                            <tr class="pari"><td>Project Hail Mary</td><td class="sel">2021</td></tr>
+                            <tr><td>Il colibrì</td><td class="sel">2019</td></tr>
+                            <tr><td>Il barone rampante</td><td class="sel">1957</td></tr>
+                            <tr><td>Il Signore degli Anelli</td><td class="sel">1954</td></tr>
+                            <tr><td>Fondazione</td><td class="sel">1951</td></tr>
+                            <tr><td>1984</td><td class="sel">1949</td></tr>
+                          </table>
+                          <p class="nota">Le due righe del 2021 sono a pari merito sull'anno: decide il secondo criterio, il titolo (K prima di P).</p>
+                        </figure>
+                        </div>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li><code>DESC</code> vale solo per la colonna subito prima: in <code>anno DESC, titolo</code> il titolo resta crescente.</li>
+                            <li>Il secondo criterio conta solo a parità del primo. Senza, l'ordine tra righe di pari merito può cambiare.</li>
+                            <li>ORDER BY va sempre in fondo alla query: <span class="confronto"><code class="no">✗ … ORDER BY anno DESC WHERE anno &gt; 2000;</code> errore di sintassi vicino a WHERE.<code class="si">✓ … WHERE anno &gt; 2000 ORDER BY anno DESC;</code></span></li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">AND, OR, NOT</span> combinare le condizioni</summary>
+                        <p>Con <code>AND</code>, <code>OR</code> e <code>NOT</code> metti più condizioni nello stesso WHERE. <b>AND</b>: devono essere vere entrambe. <b>OR</b>: basta che ne sia vera almeno una. <b>NOT</b>: rovescia la condizione (vera diventa falsa e viceversa).</p>
+                        <div class="venn"><figure><div class="diagramma e"><i></i><i></i></div><figcaption>A <b>AND</b> B</figcaption></figure><figure><div class="diagramma o"><i></i><i></i></div><figcaption>A <b>OR</b> B</figcaption></figure><figure><div class="diagramma non"><i></i><i></i></div><figcaption><b>NOT</b> A</figcaption></figure></div>
+                        <p class="nota centro">A = <code>genere = &#x27;fantascienza&#x27;</code> &nbsp;·&nbsp; B = <code>anno &gt; 2018</code></p>
+                        <pre><code class="language-sql">SELECT titolo
+FROM libri
+WHERE genere = &#x27;fantascienza&#x27; AND anno &gt; 2018;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small> con il valore delle due condizioni</figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>genere</th><th>anno</th><th>A</th><th>B</th></tr>
+                            <tr><td>1984</td><td>distopia</td><td>1949</td><td class="no">✗</td><td class="no">✗</td></tr>
+                            <tr><td>Il barone rampante</td><td>romanzo</td><td>1957</td><td class="no">✗</td><td class="no">✗</td></tr>
+                            <tr><td>Il Signore degli Anelli</td><td>fantasy</td><td>1954</td><td class="no">✗</td><td class="no">✗</td></tr>
+                            <tr><td>Fondazione</td><td>fantascienza</td><td>1951</td><td class="si">✓</td><td class="no">✗</td></tr>
+                            <tr class="tenuta"><td>Klara e il Sole</td><td>fantascienza</td><td>2021</td><td class="si">✓</td><td class="si">✓</td></tr>
+                            <tr class="tenuta"><td>Project Hail Mary</td><td>fantascienza</td><td>2021</td><td class="si">✓</td><td class="si">✓</td></tr>
+                            <tr><td>Il colibrì</td><td>romanzo</td><td>2019</td><td class="no">✗</td><td class="si">✓</td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>WHERE A AND B</code></div>
+                        <div class="risultati">
+                        <figure>
+                          <figcaption>Risultato con <b>AND</b></figcaption>
+                          <table>
+                            <tr><th>titolo</th></tr>
+                            <tr><td>Klara e il Sole</td></tr>
+                            <tr><td>Project Hail Mary</td></tr>
+                          </table>
+                        </figure>
+                        <figure>
+                          <figcaption>Con <b>OR</b> al posto di AND</figcaption>
+                          <table>
+                            <tr><th>titolo</th></tr>
+                            <tr><td>Fondazione</td></tr>
+                            <tr><td>Klara e il Sole</td></tr>
+                            <tr><td>Project Hail Mary</td></tr>
+                            <tr><td>Il colibrì</td></tr>
+                          </table>
+                        </figure>
+                        <figure>
+                          <figcaption>Con <b>NOT</b> A</figcaption>
+                          <table>
+                            <tr><th>titolo</th></tr>
+                            <tr><td>1984</td></tr>
+                            <tr><td>Il barone rampante</td></tr>
+                            <tr><td>Il Signore degli Anelli</td></tr>
+                            <tr><td>Il colibrì</td></tr>
+                          </table>
+                        </figure>
+                        </div>
+                        </div>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>AND viene calcolato prima di OR, come la moltiplicazione prima dell'addizione. <code>WHERE genere = &#x27;romanzo&#x27; OR genere = &#x27;fantasy&#x27; AND anno &gt; 2000</code> significa «romanzo, oppure fantasy dopo il 2000» e trova Il barone rampante e Il colibrì. Con le parentesi, <code>WHERE (genere = &#x27;romanzo&#x27; OR genere = &#x27;fantasy&#x27;) AND anno &gt; 2000</code>, resta solo Il colibrì.</li>
+                            <li>Ogni condizione va scritta per intero: <span class="confronto"><code class="no">✗ WHERE genere = &#x27;romanzo&#x27; OR &#x27;fantasy&#x27;</code> non dà errore, ma trova solo i romanzi.<code class="si">✓ WHERE genere = &#x27;romanzo&#x27; OR genere = &#x27;fantasy&#x27;</code></span></li>
+                            <li><code>NOT genere = &#x27;romanzo&#x27;</code> equivale a <code>genere &lt;&gt; &#x27;romanzo&#x27;</code>.</li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">COUNT, COUNT DISTINCT</span> contare</summary>
+                        <p><code>COUNT</code> è una <b>funzione di aggregazione</b>: riceve molte righe e restituisce un solo numero. <code>COUNT(*)</code> conta le righe; <code>COUNT(colonna)</code> conta solo i valori presenti, cioè non NULL; <code>COUNT(DISTINCT colonna)</code> conta i valori diversi, ognuno una volta sola.</p>
+                        <pre><code class="language-sql">SELECT COUNT(*) FROM libri;
+SELECT COUNT(DISTINCT genere) FROM libri;
+SELECT COUNT(id_serie) FROM libri;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>genere</th><th>id_serie</th></tr>
+                            <tr><td>1984</td><td><span class="chip c1">distopia</span></td><td class="null">NULL</td></tr>
+                            <tr><td>Il barone rampante</td><td><span class="chip c4">romanzo</span></td><td class="null">NULL</td></tr>
+                            <tr><td>Il Signore degli Anelli</td><td><span class="chip c3">fantasy</span></td><td>1</td></tr>
+                            <tr><td>Fondazione</td><td><span class="chip c2">fantascienza</span></td><td>2</td></tr>
+                            <tr><td>Klara e il Sole</td><td><span class="chip c2">fantascienza</span></td><td class="null">NULL</td></tr>
+                            <tr><td>Project Hail Mary</td><td><span class="chip c2">fantascienza</span></td><td class="null">NULL</td></tr>
+                            <tr><td>Il colibrì</td><td><span class="chip c4">romanzo</span></td><td class="null">NULL</td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>COUNT</code></div>
+                        <div class="risultati">
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>COUNT(*)</th></tr>
+                            <tr><td>7</td></tr>
+                          </table>
+                          <p class="nota">7 righe</p>
+                        </figure>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>COUNT(DISTINCT genere)</th></tr>
+                            <tr><td>4</td></tr>
+                          </table>
+                          <p class="nota">4 colori diversi</p>
+                        </figure>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>COUNT(id_serie)</th></tr>
+                            <tr><td>2</td></tr>
+                          </table>
+                          <p class="nota">i NULL non contano</p>
+                        </figure>
+                        </div>
+                        </div>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>Il risultato è una tabella con una sola riga: tutte le righe di partenza diventano un numero.</li>
+                            <li>fantascienza compare 3 volte, ma COUNT(DISTINCT genere) la conta una volta sola.</li>
+                            <li>Per contare solo alcune righe unisci COUNT e WHERE: <code>SELECT COUNT(*) FROM libri WHERE genere = &#x27;romanzo&#x27;;</code></li>
+                            <li>Vuoi un conteggio per ogni genere? <code>SELECT genere, COUNT(*) FROM libri;</code> non basta: in molti database è un errore e SQLite mostra un genere qualsiasi. Serve GROUP BY (scheda seguente).</li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">GROUP BY</span> raggruppare</summary>
+                        <p><code>GROUP BY</code> mette insieme le righe che hanno lo <b>stesso valore</b> in una colonna: si forma un gruppo per ogni valore. Le funzioni di aggregazione come COUNT vengono calcolate su ciascun gruppo separatamente, e il risultato ha <b>una riga per gruppo</b>.</p>
+                        <pre><code class="language-sql">SELECT genere, COUNT(*)
+FROM libri
+GROUP BY genere;</code></pre>
+                        <div class="passi">
+                        <figure>
+                          <figcaption>Tabella di partenza: <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>genere</th></tr>
+                            <tr class="c1"><td>1984</td><td><span class="chip c1">distopia</span></td></tr>
+                            <tr class="c4"><td>Il barone rampante</td><td><span class="chip c4">romanzo</span></td></tr>
+                            <tr class="c3"><td>Il Signore degli Anelli</td><td><span class="chip c3">fantasy</span></td></tr>
+                            <tr class="c2"><td>Fondazione</td><td><span class="chip c2">fantascienza</span></td></tr>
+                            <tr class="c2"><td>Klara e il Sole</td><td><span class="chip c2">fantascienza</span></td></tr>
+                            <tr class="c2"><td>Project Hail Mary</td><td><span class="chip c2">fantascienza</span></td></tr>
+                            <tr class="c4"><td>Il colibrì</td><td><span class="chip c4">romanzo</span></td></tr>
+                          </table>
+                        </figure>
+                        <div class="freccia"><code>GROUP BY genere</code></div>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>genere</th><th>COUNT(*)</th></tr>
+                            <tr class="c1"><td><span class="chip c1">distopia</span></td><td>1</td></tr>
+                            <tr class="c2"><td><span class="chip c2">fantascienza</span></td><td>3</td></tr>
+                            <tr class="c3"><td><span class="chip c3">fantasy</span></td><td>1</td></tr>
+                            <tr class="c4"><td><span class="chip c4">romanzo</span></td><td>2</td></tr>
+                          </table>
+                          <p class="nota">Stesso colore = stesso gruppo: i 3 libri di fantascienza diventano una riga con 3.</p>
+                        </figure>
+                        </div>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>Nel SELECT metti le colonne del GROUP BY e funzioni di aggregazione (COUNT, SUM, AVG, MIN, MAX). Una colonna come titolo non ha un solo valore per gruppo, quindi non ha senso mostrarla.</li>
+                            <li>WHERE filtra le righe <b>prima</b> di raggruppare. Per filtrare i gruppi già formati si usa HAVING: <span class="confronto"><code class="no">✗ … WHERE COUNT(*) &gt; 1</code> COUNT non si può usare in WHERE.<code class="si">✓ … GROUP BY genere HAVING COUNT(*) &gt; 1</code></span></li>
+                            <li>L'ordine dei gruppi nel risultato non è garantito: se ti serve, aggiungi ORDER BY.</li>
+                          </ul>
+                        </aside>
+                        </details>
+
+                        <details>
+                        <summary><span class="comando">JOIN</span> unire due tabelle</summary>
+                        <p>Le informazioni su un libro e sul suo autore stanno in due tabelle diverse, collegate da una <b>chiave</b>: <code>libri.id_autore</code> contiene l'<code>id</code> di una riga di <code>autori</code> (è una chiave esterna). <code>JOIN</code> affianca ogni libro alla riga di autori che rispetta la condizione scritta dopo <code>ON</code>.</p>
+                        <pre><code class="language-sql">SELECT libri.titolo, autori.cognome
+FROM libri
+JOIN autori ON libri.id_autore = autori.id;</code></pre>
+                        <div class="passi">
+                        <div class="risultati">
+                        <figure>
+                          <figcaption>Tabella <b>libri</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th>titolo</th><th class="sel">id_autore</th></tr>
+                            <tr><td>1984</td><td class="sel"><span class="chip c1">1</span></td></tr>
+                            <tr><td>La fattoria degli animali</td><td class="sel"><span class="chip c1">1</span></td></tr>
+                            <tr><td>Il barone rampante</td><td class="sel"><span class="chip c4">2</span></td></tr>
+                            <tr><td>Fondazione</td><td class="sel"><span class="chip c2">5</span></td></tr>
+                          </table>
+                        </figure>
+                        <figure>
+                          <figcaption>Tabella <b>autori</b> <small>(alcune righe)</small></figcaption>
+                          <table>
+                            <tr><th class="sel">id</th><th>cognome</th></tr>
+                            <tr><td class="sel"><span class="chip c1">1</span></td><td>Orwell</td></tr>
+                            <tr><td class="sel"><span class="chip c4">2</span></td><td>Calvino</td></tr>
+                            <tr><td class="sel"><span class="chip c2">5</span></td><td>Asimov</td></tr>
+                            <tr class="scartata"><td class="sel">11</td><td>Gaiman</td></tr>
+                          </table>
+                          <p class="nota">Nessun libro ha id_autore = 11: Gaiman resta fuori.</p>
+                        </figure>
+                        </div>
+                        <div class="freccia"><code>ON libri.id_autore = autori.id</code></div>
+                        <figure>
+                          <figcaption>Risultato</figcaption>
+                          <table>
+                            <tr><th>titolo</th><th>cognome</th></tr>
+                            <tr class="c1"><td>1984</td><td>Orwell</td></tr>
+                            <tr class="c1"><td>La fattoria degli animali</td><td>Orwell</td></tr>
+                            <tr class="c4"><td>Il barone rampante</td><td>Calvino</td></tr>
+                            <tr class="c2"><td>Fondazione</td><td>Asimov</td></tr>
+                          </table>
+                          <p class="nota">Orwell compare due volte perché ha due libri.</p>
+                        </figure>
+                        </div>
+                        <h3>Tipi di JOIN</h3>
+                        <div class="venn"><figure><div class="diagramma e"><i></i><i></i></div><figcaption><b>INNER JOIN</b> (o solo JOIN)<br>solo le righe con una corrispondenza in tutte e due le tabelle</figcaption></figure>
+                        <figure><div class="diagramma sinistra"><i></i><i></i></div><figcaption><b>LEFT JOIN</b><br>tutte le righe della tabella di sinistra; dove manca la corrispondenza, NULL</figcaption></figure>
+                        <figure><div class="diagramma destra"><i></i><i></i></div><figcaption><b>RIGHT JOIN</b><br>tutte le righe della tabella di destra</figcaption></figure>
+                        <figure><div class="diagramma o"><i></i><i></i></div><figcaption><b>FULL JOIN</b><br>tutte le righe di entrambe</figcaption></figure></div>
+                        <pre><code class="language-sql">SELECT autori.cognome, libri.titolo
+FROM autori
+LEFT JOIN libri ON libri.id_autore = autori.id;</code></pre>
+                        <figure>
+                          <figcaption>Risultato con LEFT JOIN (autori a sinistra)</figcaption>
+                          <table>
+                            <tr><th>cognome</th><th>titolo</th></tr>
+                            <tr><td>Orwell</td><td>1984</td></tr>
+                            <tr><td>Orwell</td><td>La fattoria degli animali</td></tr>
+                            <tr><td>Calvino</td><td>Il barone rampante</td></tr>
+                            <tr><td>Asimov</td><td>Fondazione</td></tr>
+                            <tr class="tenuta"><td>Gaiman</td><td class="null">NULL</td></tr>
+                          </table>
+                          <p class="nota">Con LEFT JOIN anche Gaiman resta: non ha libri, quindi titolo vale NULL.</p>
+                        </figure>
+                        <aside class="consigli">
+                          <h3>Consigli ed errori comuni</h3>
+                          <ul>
+                            <li>Non dimenticare ON: senza condizione ogni libro viene unito a ogni autore (prodotto cartesiano). Con 4 libri e 4 autori escono 16 righe, quasi tutte sbagliate.</li>
+                            <li>Se una colonna esiste in tutte e due le tabelle (qui id) scrivi tabella.colonna: <span class="confronto"><code class="no">✗ SELECT id FROM libri JOIN autori …</code> SQL non sa quale id scegliere.<code class="si">✓ SELECT libri.id FROM libri JOIN autori …</code></span></li>
+                            <li>Gli alias accorciano i nomi: <code>FROM libri l JOIN autori a ON l.id_autore = a.id</code></li>
+                          </ul>
+                        </aside>
+                        </details>
+                    </div>
                     </div>
 
                     <!-- Schema-->
                     <div id="schemaFrame" class="schemaFrame" hidden>
                         <h2>🛢 Schema Database</h2>
-                        <img src="db/schema.svg" alt="Schema del database">
+                        <div class="schemaZoom"><img src="db/schema.svg" alt="Schema del database"></div>
                     </div>
                     <form method="dialog"><button class="btn">Chiudi</button></form>
                 </dialog>

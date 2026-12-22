@@ -1,4 +1,6 @@
-import { eseguiQuery } from "./db.js";
+import { eseguiQuery, eseguiScript } from "./db.js";
+import { spiegaErrore } from "./errori.js";
+import { freemode } from "./mod.js";
 
 /* === ESEGUI: esegue la query sul database e mostra il risultato === */
 const input = document.getElementById("input");
@@ -14,9 +16,10 @@ document.getElementById("esegui").addEventListener("click", () => {
 
   let risultato;
   try {
-    risultato = eseguiQuery(input.value); // .value: il testo scritto, non l'elemento <textarea>
+    // .value: il testo scritto, non l'elemento <textarea>. Esercitati: più istruzioni e scrittura; Gioco: una sola query, in sola lettura
+    risultato = freemode ? eseguiScript(input.value) : eseguiQuery(input.value);
   } catch (e) {
-    messaggio(tabella, e.message); // query sbagliata: il giocatore deve vedere l'errore
+    messaggio(tabella, spiegaErrore(e)); // query sbagliata: il giocatore deve vedere l'errore
     return;
   }
   const { colonne, righe } = risultato;

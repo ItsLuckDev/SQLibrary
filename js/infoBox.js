@@ -21,3 +21,55 @@ document.getElementById("schemaBtn").addEventListener("click", () => apri("schem
 
 // Manuale SQL
 document.getElementById("manualeBtn").addEventListener("click", () => apri("manualeFrame"));
+
+// Zoom sullo schema: primo clic = 200% sul punto cliccato, secondo clic = dimensioni normali
+const schema = document.querySelector(".schemaZoom");
+const immagine = schema.querySelector("img");
+const DURATA_ZOOM = 300; // ms, come la transition in infoBox.css
+let base = null;         // dimensioni normali in pixel, salvate finché lo schema è ingrandito
+let animazione = 0;
+
+function dimensioni(w, h) {
+  immagine.style.width = w + "px";
+  immagine.style.height = h + "px";
+}
+
+// Per tutta la transizione tiene il punto cliccato (fx, fy = frazioni dell'immagine) sotto il cursore (ox, oy)
+function segui(fx, fy, ox, oy) {
+  const fine = performance.now() + DURATA_ZOOM + 50;
+  cancelAnimationFrame(animazione);
+  const passo = () => {
+    schema.scrollLeft = fx * immagine.offsetWidth - ox;
+    schema.scrollTop = fy * immagine.offsetHeight - oy;
+    if (performance.now() < fine) animazione = requestAnimationFrame(passo);
+  };
+  passo();
+}
+
+// Torna allo stato iniziale, senza animazione
+function azzeraZoom() {
+  cancelAnimationFrame(animazione);
+  immagine.classList.remove("zoom");
+  immagine.style.width = immagine.style.height = "";
+  schema.scrollTo(0, 0);
+  base = null;
+}
+
+immagine.addEventListener("click", e => {
+  if (!immagine.classList.contains("zoom")) {
+    const img = immagine.getBoundingClientRect(), riquadro = schema.getBoundingClientRect();
+    base ??= { w: immagine.clientWidth, h: immagine.clientHeight };
+    dimensioni(base.w, base.h); // da "auto" a pixel: l'altezza "auto" non si può animare
+    immagine.offsetWidth;       // fa applicare subito i pixel, così la transizione parte da qui
+    immagine.classList.add("zoom");
+    dimensioni(base.w * 2, base.h * 2);
+    segui((e.clientX - img.left) / img.width, (e.clientY - img.top) / img.height, e.clientX - riquadro.left, e.clientY - riquadro.top);
+  } else {
+    immagine.classList.remove("zoom");
+    dimensioni(base.w, base.h);
+    // finita la transizione, l'immagine torna a seguire la larghezza della finestra
+    setTimeout(() => { if (!immagine.classList.contains("zoom")) azzeraZoom(); }, DURATA_ZOOM + 50);
+  }
+});
+
+infoBox.addEventListener("close", azzeraZoom);
