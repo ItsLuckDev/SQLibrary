@@ -3,6 +3,7 @@ import { livelli } from "./livelli.js";
 import { resetDb } from "./db.js";
 import { verificaQuery } from "./verifica.js";
 import { spiegaErrore } from "./errori.js";
+import { cambiaCliente } from "./cliente.js";
 
 // In modalità "Esercitati" non ci sono livelli, quindi non facciamo niente
 if (!freemode) avviaGioco();
@@ -29,6 +30,7 @@ function avviaGioco() {
     resetDb(true);    // livello nuovo = database del terminale pulito, in sola lettura
     input.value = "";
     document.getElementById("highlight").innerHTML = "";
+    document.querySelector("#outputTable table").replaceChildren();
 
     richiesta.textContent = livello.richiesta;
     concetti.textContent = "- Concetti del livello: " + livello.concetti.join(" • ") + " -";
@@ -36,6 +38,7 @@ function avviaGioco() {
     hint.style.display = "";                  // nasconde di nuovo il balloon
     hintBtn.style.display = "";               // rimette il bottone "Suggerimento?"
 
+    cambiaCliente();
     aggiornaBadge();
   }
 

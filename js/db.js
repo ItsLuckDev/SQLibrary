@@ -1,6 +1,8 @@
 /* === DATABASE: SQLite in memoria tramite sql.js === */
 const SQL = await initSqlJs({ locateFile: file => `lib/${file}` }); // init del db
-const schema = await (await fetch("db/biblioteca.sql")).text(); // carica lo schema
+const risposta = await fetch("db/biblioteca.sql");
+if (!risposta.ok) throw new Error("Impossibile caricare il database della biblioteca");
+const schema = await risposta.text(); // carica lo schema
 let db; // il database del terminale (pulsante Esegui)
 const VUOTA = "Il terminale è vuoto (o contiene solo commenti): scrivi una query.";
 
