@@ -252,3 +252,30 @@
 /* NOT A: tutto pieno tranne il cerchio A */
 .diagramma.non { background: var(--oro); }
 .diagramma.non i:first-child { background: var(--bordeaux); }
+
+/* === ESPLORATORE DATABASE === */
+
+.esploraContenuto {
+    padding: 16px;
+    font: 16px/1.5 sans-serif;
+}
+
+#sceltaTabella {
+    padding: 10px 16px;
+    margin: 10px;
+    border: 2px solid var(--oro);
+    border-radius: 10px;
+    background: var(--bordeaux);
+    color: var(--crema);
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#esploraFrame .outputTable {
+    max-height: 45vh;
+    overflow: auto;
+}
+
+#esploraMessaggio {
+    color: var(--oro);
+}

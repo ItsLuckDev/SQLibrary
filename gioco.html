@@ -472,6 +472,25 @@ LEFT JOIN libri ON libri.id_autore = autori.id;</code></pre>
                         <h2>🛢 Schema Database</h2>
                         <div class="schemaZoom"><img src="db/schema.svg" alt="Schema del database"></div>
                     </div>
+                    <!-- Esploratore del database -->
+                    <div id="esploraFrame" hidden>
+
+                    <h2>🔍 Esplora database</h2>
+
+                    <div class="esploraContenuto">
+
+                     <p>Consulta le tabelle e scopri quali colonne e informazioni contengono.</p>
+                    <label for="sceltaTabella">Seleziona una tabella: </label>
+
+                    <select id="sceltaTabella"></select>
+                    <p id="esploraMessaggio" role="status"></p>
+
+                    <div class="outputTable">
+                    <table id="tabellaEsplora"></table>
+                    </div>
+
+                    </div>
+                    </div>
                     <form method="dialog"><button class="btn">Chiudi</button></form>
                 </dialog>
 
@@ -487,7 +506,8 @@ LEFT JOIN libri ON libri.id_autore = autori.id;</code></pre>
                     <button type="button" class="btn green" id="esegui">&#9658; Esegui</button>
                     <button type="button" class="btn green" id="verifica">&#10004; Verifica</button>
                     <button type="button" class="btn green" id="manualeBtn"> Manuale SQL</button>
-                    <button type="button" class="btn" id="schemaBtn">🛢 Schema DB</button>
+                    <button type="button" class="btn orange" id="schemaBtn">🛢 Schema DB</button>
+                    <button type="button" class="btn orange" id="esploraBtn">🔍 Esplora DB</button>
                 </nav>
 
                <footer class="concetti" id="concetti">- Concetti del livello: SELECT • WHERE • ORDER BY -</footer>
