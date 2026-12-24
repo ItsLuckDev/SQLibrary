@@ -1,6 +1,12 @@
+import { elencaTabelle, leggiTabella } from "./db.js";
 /* === INFOBOX: finestra con tabella completa, schema DB o manuale SQL === */
 const infoBox = document.getElementById("infoBox");
-const pannelli = ["tabellaInfo", "schemaFrame", "manualeFrame"].map(id => document.getElementById(id));
+const pannelli = [
+    "tabellaInfo",
+    "schemaFrame",
+    "manualeFrame",
+    "esploraFrame"
+].map(id => document.getElementById(id));
 
 // mostra solo il pannello scelto e apre la finestra
 function apri(id) {
@@ -73,3 +79,81 @@ immagine.addEventListener("click", e => {
 });
 
 infoBox.addEventListener("close", azzeraZoom);
+
+/* === ESPLORATORE DATABASE === */
+
+const sceltaTabella = document.getElementById("sceltaTabella");
+const tabellaEsplora = document.getElementById("tabellaEsplora");
+const esploraMessaggio = document.getElementById("esploraMessaggio");
+
+function mostraTabella() {
+    tabellaEsplora.replaceChildren();
+    esploraMessaggio.textContent = "";
+
+    if (!sceltaTabella.value) return;
+
+    try {
+        const { colonne, righe } = leggiTabella(sceltaTabella.value);
+
+        // Intestazione
+        const intestazione = tabellaEsplora.createTHead().insertRow();
+
+        colonne.forEach(colonna => {
+            const th = document.createElement("th");
+            th.textContent = colonna;
+            th.scope = "col";
+            intestazione.appendChild(th);
+        });
+
+        // Dati
+        const corpo = tabellaEsplora.createTBody();
+
+        righe.forEach(riga => {
+            const tr = corpo.insertRow();
+
+            riga.forEach(valore => {
+                tr.insertCell().textContent =
+                    valore === null ? "NULL" : valore;
+            });
+        });
+
+        esploraMessaggio.textContent = righe.length === 0
+            ? "La tabella è vuota."
+            : `Righe visualizzate: ${righe.length} (massimo 50)`;
+
+    } catch (errore) {
+        esploraMessaggio.textContent = errore.message;
+    }
+}
+
+document.getElementById("esploraBtn").addEventListener("click", () => {
+    sceltaTabella.replaceChildren();
+    tabellaEsplora.replaceChildren();
+    esploraMessaggio.textContent = "";
+
+    try {
+        const tabelle = elencaTabelle();
+
+        tabelle.forEach(nome => {
+            const opzione = document.createElement("option");
+
+            opzione.value = nome;
+            opzione.textContent = nome;
+
+            sceltaTabella.appendChild(opzione);
+        });
+
+        if (tabelle.length === 0) {
+            esploraMessaggio.textContent = "Nessuna tabella disponibile.";
+        } else {
+            mostraTabella();
+        }
+
+    } catch (errore) {
+        esploraMessaggio.textContent = errore.message;
+    }
+
+    apri("esploraFrame");
+});
+
+sceltaTabella.addEventListener("change", mostraTabella);

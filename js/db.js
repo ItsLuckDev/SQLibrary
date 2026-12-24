@@ -93,3 +93,30 @@ export function eseguiIsolata(query, variante) {
     temp.close();
   }
 }
+/* === ESPLORATORE DATABASE === */
+
+// Recupera automaticamente i nomi delle tabelle
+export function elencaTabelle() {
+    const risultato = eseguiQuery(`
+        SELECT name
+        FROM sqlite_master
+        WHERE type = 'table'
+        AND name NOT GLOB 'sqlite_*'
+        ORDER BY name;
+    `);
+
+    return risultato.righe.map(riga => riga[0]);
+}
+
+// Recupera le colonne e fino a 50 righe di una tabella
+export function leggiTabella(nome) {
+    if (!elencaTabelle().includes(nome)) {
+        throw new Error("Tabella non trovata.");
+    }
+
+    const nomeSicuro = nome.replaceAll('"', '""');
+
+    return eseguiQuery(
+        `SELECT * FROM "${nomeSicuro}" LIMIT 50;`
+    );
+}

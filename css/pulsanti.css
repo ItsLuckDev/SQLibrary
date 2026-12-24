@@ -34,3 +34,15 @@
 .btn:active {
     transform: translateY(1px);               /* si "schiaccia" quando clicchi */
 }
+
+.buttons {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.buttons .btn {
+    flex: 1 1 120px;
+    box-sizing: border-box;
+    font-size: 18px;
+    padding: 12px;
+}
